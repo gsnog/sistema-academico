@@ -30,4 +30,17 @@ public class AlunoService {
             }
         } throw new IllegalArgumentException("Aluno não encontrado");
     }
+
+    public Aluno atualizarAluno(String matricula, Aluno alunoAtualizado){
+        Aluno alunoExistente = buscarPorMatricula(matricula);
+        alunoExistente.setPeriodo(alunoAtualizado.getPeriodo());
+        alunoExistente.setCurso(alunoAtualizado.getCurso());
+        alunoExistente.setNome(alunoAtualizado.getNome());
+        return alunoExistente;
+    }
+
+    public void deletarAluno(String matricula){
+        Aluno alunoDeletado = buscarPorMatricula(matricula);
+        this.alunos.remove(alunoDeletado);
+    }
 }
