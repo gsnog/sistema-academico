@@ -1,46 +1,50 @@
 package br.uff.sistema_academico.service;
 
+import br.uff.sistema_academico.dto.AlunoRequestDTO;
+import br.uff.sistema_academico.dto.AlunoResponseDTO;
 import br.uff.sistema_academico.model.Aluno;
+import br.uff.sistema_academico.repository.AlunoRepository;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Service
 public class AlunoService {
-    private List<Aluno> alunos;
+    private final AlunoRepository repository;
 
-    public AlunoService() {
-        this.alunos = new ArrayList<>();
+    public AlunoService(AlunoRepository repository){
+        this.repository = repository;
     }
 
-    public Aluno adicionarAluno(Aluno aluno){
-        this.alunos.add(aluno);
-        return aluno;
+    public AlunoResponseDTO adicionarAluno(AlunoRequestDTO dto){
+        Aluno alunoNovo = new Aluno(dto.matricula(), dto.nome(), dto.curso(), dto.periodo());
+        repository.save(alunoNovo);
+        return new AlunoResponseDTO(alunoNovo);
     }
 
-    public List<Aluno> listarTodos(){
-        return this.alunos;
+    public List<AlunoResponseDTO> listarTodos(){
+        return repository.findAll().stream().map(AlunoResponseDTO::new).toList();
     }
 
-    public Aluno buscarPorMatricula(String matricula){
-        for (Aluno aluno : this.alunos) {
-            if(aluno.getMatricula().equals(matricula)){
-                return aluno;
-            }
-        } throw new IllegalArgumentException("Aluno não encontrado");
+    private Aluno buscarEntidade(String matricula){
+        return repository.findById(matricula).orElseThrow(() -> new IllegalArgumentException("Aluno não cadastrado"));
     }
 
-    public Aluno atualizarAluno(String matricula, Aluno alunoAtualizado){
-        Aluno alunoExistente = buscarPorMatricula(matricula);
-        alunoExistente.setPeriodo(alunoAtualizado.getPeriodo());
-        alunoExistente.setCurso(alunoAtualizado.getCurso());
-        alunoExistente.setNome(alunoAtualizado.getNome());
-        return alunoExistente;
+    public AlunoResponseDTO buscarPorMatricula(String matricula){
+        return new AlunoResponseDTO(buscarEntidade(matricula));
+    }
+
+    public AlunoResponseDTO atualizarAluno(String matricula, AlunoRequestDTO dto){
+        Aluno alunoExistente = buscarEntidade(matricula);
+        alunoExistente.setPeriodo(dto.periodo());
+        alunoExistente.setCurso(dto.curso());
+        alunoExistente.setNome(dto.nome());
+        repository.save(alunoExistente);
+        return new AlunoResponseDTO(alunoExistente);
     }
 
     public void deletarAluno(String matricula){
-        Aluno alunoDeletado = buscarPorMatricula(matricula);
-        this.alunos.remove(alunoDeletado);
+        Aluno alunoDeletado = buscarEntidade(matricula);
+        repository.delete(alunoDeletado);
     }
 }

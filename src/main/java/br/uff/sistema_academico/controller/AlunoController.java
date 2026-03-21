@@ -1,5 +1,7 @@
 package br.uff.sistema_academico.controller;
 
+import br.uff.sistema_academico.dto.AlunoRequestDTO;
+import br.uff.sistema_academico.dto.AlunoResponseDTO;
 import br.uff.sistema_academico.model.Aluno;
 import br.uff.sistema_academico.service.AlunoService;
 import org.springframework.http.HttpStatus;
@@ -18,20 +20,20 @@ public class AlunoController {
     }
 
     @PostMapping
-    public ResponseEntity<Aluno> cadastrar(@RequestBody Aluno aluno){
-        alunoService.adicionarAluno(aluno);
-        return ResponseEntity.status(HttpStatus.CREATED).body(aluno);
+    public ResponseEntity<AlunoResponseDTO> cadastrar(@RequestBody AlunoRequestDTO dto){
+        AlunoResponseDTO alunoSalvo = alunoService.adicionarAluno(dto);
+        return ResponseEntity.status(HttpStatus.CREATED).body(alunoSalvo);
     }
     @GetMapping
-    public ResponseEntity<List<Aluno>> listar(){
-        List<Aluno> alunos = alunoService.listarTodos();
+    public ResponseEntity<List<AlunoResponseDTO>> listar(){
+        List<AlunoResponseDTO> alunos = alunoService.listarTodos();
         return ResponseEntity.status(HttpStatus.OK).body(alunos);
     }
 
     @GetMapping("/{matricula}")
-    public ResponseEntity<Aluno> buscarPorMatricula(@PathVariable String matricula){
+    public ResponseEntity<AlunoResponseDTO> buscarPorMatricula(@PathVariable String matricula){
         try{
-            Aluno aluno = alunoService.buscarPorMatricula(matricula);
+            AlunoResponseDTO aluno = alunoService.buscarPorMatricula(matricula);
             return ResponseEntity.status(HttpStatus.OK).body(aluno);
         } catch (IllegalArgumentException e){
             return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
@@ -39,9 +41,9 @@ public class AlunoController {
     }
 
     @PutMapping("/{matricula}")
-    public ResponseEntity<Aluno> atualizar (@PathVariable String matricula, @RequestBody Aluno alunoAtualizado){
+    public ResponseEntity<AlunoResponseDTO> atualizar (@PathVariable String matricula, @RequestBody AlunoRequestDTO dto){
         try{
-            Aluno alunoNovo = alunoService.atualizarAluno(matricula, alunoAtualizado);
+            AlunoResponseDTO alunoNovo = alunoService.atualizarAluno(matricula, dto);
             return ResponseEntity.status(HttpStatus.OK).body(alunoNovo);
         } catch (IllegalArgumentException e)  {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).build();

@@ -1,6 +1,11 @@
 package br.uff.sistema_academico.model;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+
+@Entity
 public class Aluno {
+    @Id
     private String matricula;
     private String nome;
     private String curso;
@@ -14,6 +19,8 @@ public class Aluno {
         this.curso = curso;
         this.periodo = periodo;
     }
+
+    public Aluno(){}
 
     //Getters e Setters
     public String getMatricula(){
