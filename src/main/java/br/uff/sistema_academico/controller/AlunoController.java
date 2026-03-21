@@ -4,6 +4,7 @@ import br.uff.sistema_academico.dto.AlunoRequestDTO;
 import br.uff.sistema_academico.dto.AlunoResponseDTO;
 import br.uff.sistema_academico.model.Aluno;
 import br.uff.sistema_academico.service.AlunoService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -20,7 +21,7 @@ public class AlunoController {
     }
 
     @PostMapping
-    public ResponseEntity<AlunoResponseDTO> cadastrar(@RequestBody AlunoRequestDTO dto){
+    public ResponseEntity<AlunoResponseDTO> cadastrar(@Valid @RequestBody AlunoRequestDTO dto){
         AlunoResponseDTO alunoSalvo = alunoService.adicionarAluno(dto);
         return ResponseEntity.status(HttpStatus.CREATED).body(alunoSalvo);
     }
@@ -41,7 +42,7 @@ public class AlunoController {
     }
 
     @PutMapping("/{matricula}")
-    public ResponseEntity<AlunoResponseDTO> atualizar (@PathVariable String matricula, @RequestBody AlunoRequestDTO dto){
+    public ResponseEntity<AlunoResponseDTO> atualizar (@PathVariable String matricula, @Valid @RequestBody AlunoRequestDTO dto){
         try{
             AlunoResponseDTO alunoNovo = alunoService.atualizarAluno(matricula, dto);
             return ResponseEntity.status(HttpStatus.OK).body(alunoNovo);
