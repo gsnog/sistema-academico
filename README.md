@@ -1,34 +1,54 @@
 # 🎓 Sistema Acadêmico API (Core)
 
-Esta API está sendo desenvolvida como base para um sistema de gestão acadêmica. O foco atual é a construção de uma **arquitetura sólida** e o domínio do protocolo **HTTP** com **Spring Boot**, utilizando persistência em memória para validar a lógica de negócio antes da implementação de camadas de persistência mais robustas.
+Esta API RESTful foi desenvolvida como o motor de um sistema de gestão acadêmica. O projeto evoluiu de uma arquitetura baseada em armazenamento em memória (Collections) para um ecossistema robusto utilizando persistência relacional, boas práticas de segurança de dados e validações rigorosas.
 
 ---
 
-## 🛠️ Arquitetura e Escolhas Técnicas
+## 🛠️ Tecnologias e Ferramentas
 
-Optei por uma abordagem incremental para garantir o entendimento profundo de cada camada do ecossistema Spring:
+* **Java 21+** (Utilização de `records` e `Streams`)
+* **Spring Boot 3.x**
+* **Spring Data JPA** (Mapeamento Objeto-Relacional - ORM)
+* **H2 Database** (Banco de dados relacional em memória para desenvolvimento/testes)
+* **Jakarta Bean Validation** (Validação de integridade de dados)
+* **Maven** (Gerenciamento de dependências)
 
-* **Controllers:** Responsáveis por expor os endpoints e gerenciar as requisições/respostas.
-* **Services:** Camada onde reside a inteligência do sistema e as regras de negócio.
-* **In-Memory Storage:** Utilização de Java Collections (`ArrayList`, `Map`) para simular o armazenamento de dados, permitindo focar na lógica antes de introduzir bancos de dados.
-* **DTOs (Data Transfer Objects):** Implementados para transitar dados de forma segura e organizada entre as camadas.
+---
 
-## 🚀 O que estou praticando neste estágio:
+## 🏛️ Arquitetura e Padrões de Projeto
 
-* **Injeção de Dependência:** Uso de `@Service`, `@RestController` e `@Autowired`.
-* **Verbos HTTP:** Implementação de operações seguindo os padrões REST (GET, POST, PUT, DELETE).
-* **Java Streams:** Manipulação eficiente de listas e filtros.
-* **Status Codes:** Retorno apropriado de respostas (ex: `201 Created`, `404 Not Found`).
+A aplicação segue uma arquitetura em camadas bem definida, garantindo a separação de responsabilidades (Separation of Concerns):
 
-## 📋 Roadmap de Aprendizado
+* **Controllers:** Gerenciam o roteamento HTTP, os Status Codes e expõem os endpoints REST.
+* **Services:** Isolam toda a regra de negócio e orquestram a comunicação entre o banco de dados e os controladores.
+* **Repositories:** Interfaces do Spring Data JPA que abstraem a complexidade das consultas SQL.
+* **DTO Pattern (Data Transfer Object):** Utilização de `records` do Java para criar Dublês de Entrada (`RequestDTO`) e Dublês de Saída (`ResponseDTO`). Isso previne o *Overposting* e garante que a Entidade de banco de dados (`@Entity`) nunca seja exposta diretamente na web.
 
-- [x] Configuração inicial e estrutura de pacotes.
-- [x] CRUD de Alunos com persistência em `List`.
-- [x] Tratamento de exceções customizadas (ex: AlunoNãoEncontrado).
+---
 
-## ⚙️ Como executar
+## 🚀 Funcionalidades e Aprendizados Consolidados
 
-1. Certifique-se de ter o **JDK 21+** instalado.
+* **Relacionamentos de Banco de Dados (1:N):** Implementação de chaves estrangeiras (`@ManyToOne`) conectando Alunos às suas respectivas Turmas.
+* **Injeção de Dependência:** Gerenciamento de ciclo de vida dos Beans com o Spring IoC Container.
+* **Validação de Entrada:** Blindagem da API com anotações como `@Valid`, `@NotBlank` e `@NotNull`, retornando `400 Bad Request` automático para dados inconsistentes.
+* **Tratamento de Exceções:** Uso de blocos `try/catch` e manipulação de `Optional` no nível do Service para devolver `404 Not Found` de forma elegante quando recursos não existem.
+
+---
+
+## 📋 Roadmap do Projeto
+
+- [x] Configuração inicial e estrutura de pacotes (MVC).
+- [x] CRUD de Alunos com persistência inicial em `List`.
+- [x] Refatoração para Banco de Dados Relacional (H2 + JPA).
+- [x] Implementação do Padrão DTO com Java Records.
+- [x] Validação de Dados (Bean Validation).
+- [x] Relacionamento 1:N (Turma e Alunos).
+
+---
+
+## ⚙️ Como executar localmente
+
+1. Certifique-se de ter o **JDK 21+** e o **Maven** instalados.
 2. Clone o repositório:
    ```bash
-   git clone [https://github.com/seu-usuario/seu-repositorio.git](https://github.com/seu-usuario/seu-repositorio.git)
+   git clone [https://github.com/gsnog/sistema-academico.git](https://github.com/gsnog/sistema-academico.git)
