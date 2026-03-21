@@ -2,6 +2,8 @@ package br.uff.sistema_academico.model;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 
 @Entity
 public class Aluno {
@@ -10,7 +12,9 @@ public class Aluno {
     private String nome;
     private String curso;
     private int periodo;
-
+    @ManyToOne
+    @JoinColumn(name = "turma_id")
+    private Turma turma;
 
     //Construtor
     public Aluno(String matricula, String nome, String curso, int periodo){
@@ -53,5 +57,13 @@ public class Aluno {
 
     public void setPeriodo(int periodo) {
         this.periodo = periodo;
+    }
+
+    public Turma getTurma() {
+        return turma;
+    }
+
+    public void setTurma(Turma turma) {
+        this.turma = turma;
     }
 }
