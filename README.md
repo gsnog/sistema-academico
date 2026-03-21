@@ -23,10 +23,8 @@ Optei por uma abordagem incremental para garantir o entendimento profundo de cad
 ## 📋 Roadmap de Aprendizado
 
 - [x] Configuração inicial e estrutura de pacotes.
-- [ ] CRUD de Alunos com persistência em `List`.
-- [ ] Tratamento de exceções customizadas (ex: AlunoNãoEncontrado).
-- [ ] Implementação de **Spring Data JPA** e **H2 Database**.
-- [ ] Validações de entrada com **Bean Validation**.
+- [x] CRUD de Alunos com persistência em `List`.
+- [x] Tratamento de exceções customizadas (ex: AlunoNãoEncontrado).
 
 ## ⚙️ Como executar
 
