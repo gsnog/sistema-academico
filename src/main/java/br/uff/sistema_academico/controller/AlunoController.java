@@ -4,6 +4,9 @@ import br.uff.sistema_academico.dto.AlunoRequestDTO;
 import br.uff.sistema_academico.dto.AlunoResponseDTO;
 import br.uff.sistema_academico.model.Aluno;
 import br.uff.sistema_academico.service.AlunoService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -31,6 +34,11 @@ public class AlunoController {
         return ResponseEntity.status(HttpStatus.OK).body(alunos);
     }
 
+    @Operation(summary = "Busca um aluno específico", description = "Realiza a busca no banco de dados através da matrícula única do aluno.")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Aluno encontrado com sucesso"),
+            @ApiResponse(responseCode = "404", description = "Aluno não encontrado no sistema")
+    })
     @GetMapping("/{matricula}")
     public ResponseEntity<AlunoResponseDTO> buscarPorMatricula(@PathVariable String matricula){
         try{
